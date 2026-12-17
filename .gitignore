@@ -1,0 +1,32 @@
+# Datasets & trained artifacts (never commit to Git)
+A. Segmentation/
+B. Disease Grading/
+C. Localization/
+ml/datasets/
+ml/checkpoints/
+ml/final_models/
+ml/evaluation/
+ml/predictions/
+ml/logs/
+ml/artifacts/*/cache/
+ml/artifacts/*/idrid_cache/
+ml/artifacts/*/checkpoints/
+ml/artifacts/*/final_models/
+ml/artifacts/*/predictions/
+backend/storage/
+backend/weights/
+*.pth
+*.pt
+
+# Environments & caches
+.env
+backend/.env
+frontend/.env
+.venv/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
