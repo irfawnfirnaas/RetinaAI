@@ -14,15 +14,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-navy text-white hover:bg-brand-navy-dark shadow-sm border border-transparent',
+    'retina-button bg-brand-navy text-white hover:bg-brand-navy-dark border border-transparent',
   secondary:
-    'bg-brand-blue text-white hover:bg-sky-800 shadow-sm border border-transparent',
+    'retina-button bg-brand-blue text-white hover:bg-sky-700 border border-transparent',
   outline:
-    'bg-white text-ink-primary border border-surface-border hover:bg-surface-subtle',
+    'bg-white text-ink-primary border border-surface-border hover:border-brand-blue/40 hover:bg-sky-50/45 hover:text-brand-navy',
   ghost:
-    'bg-transparent text-ink-secondary hover:bg-slate-100 hover:text-ink-primary border border-transparent',
+    'bg-transparent text-ink-secondary hover:bg-sky-50/70 hover:text-brand-navy border border-transparent',
   danger:
-    'bg-red-600 text-white hover:bg-red-700 shadow-sm border border-transparent',
+    'retina-button bg-red-600 text-white hover:bg-red-700 border border-transparent',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

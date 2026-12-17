@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Columns2, Eye, Layers } from 'lucide-react';
 import type { LesionClassKey, LesionSegmentationResult } from '@/types/screening';
 import {
+  LESION_CARD_CLASS,
   LESION_CLASS_METADATA,
   LESION_CLASS_ORDER,
   TOOLTIP_DEFINITIONS,
@@ -33,6 +34,7 @@ export function LesionOverlayViewer({
   const [showAllOverlays, setShowAllOverlays] = useState(true);
   const [compareMode, setCompareMode] = useState(false);
   const [opacity, setOpacity] = useState(0.75);
+  const [hoveredLesion, setHoveredLesion] = useState<LesionClassKey | null>(null);
 
   const toggleClass = (key: LesionClassKey) => {
     setUseCombinedMask(false);
@@ -92,6 +94,7 @@ export function LesionOverlayViewer({
           baseImageUrl={originalImageUrl}
           baseImageAlt="Retinal fundus image for lesion localization"
           overlays={activeOverlays}
+          highlightedOverlayId={hoveredLesion}
           compareWithOriginal={compareMode}
           primaryPaneTitle={
             showAllOverlays ? 'Fundus + Active Lesion Overlays' : 'Original Image (Overlays Hidden)'
@@ -122,7 +125,7 @@ export function LesionOverlayViewer({
       </div>
 
       <div className="space-y-4 lg:col-span-4">
-        <Card>
+        <Card interactive>
           <CardHeader
             title="Lesion Overlay Controls"
             subtitle={
@@ -189,14 +192,27 @@ export function LesionOverlayViewer({
               const cls = segmentation?.classes?.[key];
               const isAvailable = Boolean(cls?.available && cls?.mask_url);
               const isChecked = showAllOverlays && !useCombinedMask && visibleClasses[key];
+              const isMaskVisible = isAvailable && isChecked;
 
               return (
                 <div
                   key={key}
-                  className={`flex items-start justify-between gap-3 rounded-control border p-3 transition-[border-color,background-color] duration-[180ms] ease-out ${
+                  onMouseEnter={() => {
+                    if (isMaskVisible) setHoveredLesion(key);
+                  }}
+                  onMouseLeave={() => setHoveredLesion(null)}
+                  onClick={(e) => {
+                    if (!isAvailable) return;
+                    const target = e.target as HTMLElement;
+                    if (target.closest('button, input, label')) return;
+                    toggleClass(key);
+                  }}
+                  className={`lesion-card ${LESION_CARD_CLASS[key]} ${
+                    isMaskVisible ? 'lesion-card-active' : ''
+                  } flex items-start justify-between gap-3 rounded-control border p-3 ${
                     isAvailable
-                      ? 'border-surface-border hover:border-brand-blue/35 hover:bg-surface-subtle/70'
-                      : 'border-surface-border bg-slate-50/50'
+                      ? 'cursor-pointer border-surface-border bg-white'
+                      : 'border-surface-border bg-slate-50/50 opacity-85'
                   }`}
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-2.5">
@@ -211,13 +227,13 @@ export function LesionOverlayViewer({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className="h-3 w-3 shrink-0 rounded-sm border border-black/10"
+                          className="lesion-indicator h-3 w-3 shrink-0 rounded-sm border border-black/15"
                           style={{ backgroundColor: meta.colorHex }}
                           aria-hidden="true"
                         />
                         <label
                           htmlFor={`lesion-toggle-${key}`}
-                          className={`text-xs font-semibold text-ink-primary ${
+                          className={`lesion-title text-xs font-semibold text-ink-primary ${
                             isAvailable ? 'cursor-pointer' : 'cursor-not-allowed'
                           }`}
                         >
@@ -244,16 +260,27 @@ export function LesionOverlayViewer({
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1">
-                    <Badge tone={isAvailable ? 'teal' : 'neutral'}>
-                      {isAvailable ? 'Available' : 'Unavailable'}
-                    </Badge>
-                    {!isAvailable && (
-                      <Tooltip
-                        label={`Why ${meta.label} mask is unavailable`}
-                        content={TOOLTIP_DEFINITIONS.unavailableOutput}
-                        align="right"
-                      />
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <div className="flex items-center gap-1">
+                      <Badge tone={isAvailable ? 'teal' : 'neutral'}>
+                        {isAvailable ? 'Available' : 'Unavailable'}
+                      </Badge>
+                      {!isAvailable && (
+                        <Tooltip
+                          label={`Why ${meta.label} mask is unavailable`}
+                          content={TOOLTIP_DEFINITIONS.unavailableOutput}
+                          align="right"
+                        />
+                      )}
+                    </div>
+                    {isAvailable && (
+                      <span
+                        className={`text-[10px] font-medium ${
+                          isMaskVisible ? 'text-brand-navy' : 'text-ink-muted'
+                        }`}
+                      >
+                        {isMaskVisible ? 'Overlay Visible' : 'Hidden'}
+                      </span>
                     )}
                   </div>
                 </div>

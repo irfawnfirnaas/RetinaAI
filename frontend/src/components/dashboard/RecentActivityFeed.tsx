@@ -37,7 +37,10 @@ export function RecentActivityFeed({ items }: { items: ScreeningListItem[] }) {
                     : 'text-slate-600 bg-slate-100';
 
             return (
-              <li key={item.screening_id} className="flex items-start gap-3">
+              <li
+                key={item.screening_id}
+                className="-mx-2.5 flex items-start gap-3 rounded-control px-2.5 py-2 transition-colors duration-150 hover:bg-sky-50/45"
+              >
                 <span
                   className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${iconStyle}`}
                 >

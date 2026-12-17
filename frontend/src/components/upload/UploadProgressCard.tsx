@@ -21,7 +21,10 @@ export function UploadProgressCard({
   statusMessage,
 }: UploadProgressCardProps) {
   return (
-    <Card>
+    <Card
+      interactive
+      className={screeningStatus === 'completed' ? 'border-emerald-300/80' : undefined}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           {screeningStatus === 'completed' ? (

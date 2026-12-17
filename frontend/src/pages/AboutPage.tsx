@@ -2,7 +2,11 @@ import { Cpu, Layers, ShieldAlert, Sparkles } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardHeader } from '@/components/common/Card';
 import { ResearchDisclaimer } from '@/components/common/ResearchDisclaimer';
-import { LESION_CLASS_METADATA, LESION_CLASS_ORDER } from '@/utils/drMetadata';
+import {
+  LESION_CARD_CLASS,
+  LESION_CLASS_METADATA,
+  LESION_CLASS_ORDER,
+} from '@/utils/drMetadata';
 
 export function AboutPage() {
   return (
@@ -15,7 +19,7 @@ export function AboutPage() {
       <ResearchDisclaimer />
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card>
+        <Card interactive>
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy text-white">
             <Cpu className="h-5 w-5 text-brand-teal" aria-hidden="true" />
           </div>
@@ -27,7 +31,7 @@ export function AboutPage() {
           </p>
         </Card>
 
-        <Card>
+        <Card interactive>
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy text-white">
             <Layers className="h-5 w-5 text-brand-teal" aria-hidden="true" />
           </div>
@@ -39,7 +43,7 @@ export function AboutPage() {
           </p>
         </Card>
 
-        <Card>
+        <Card interactive>
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy text-white">
             <Sparkles className="h-5 w-5 text-brand-teal" aria-hidden="true" />
           </div>
@@ -52,7 +56,7 @@ export function AboutPage() {
         </Card>
       </div>
 
-      <Card>
+      <Card interactive>
         <CardHeader
           title="Standardized Lesion Color Legend"
           subtitle="Consistent color encoding across RetinaAI overlays and reports"
@@ -63,15 +67,17 @@ export function AboutPage() {
             return (
               <div
                 key={key}
-                className="rounded-control border border-surface-border bg-surface-subtle p-4"
+                className={`lesion-card ${LESION_CARD_CLASS[key]} rounded-control border border-surface-border bg-surface-subtle p-4`}
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className="h-3.5 w-3.5 rounded-sm border border-black/10"
+                    className="lesion-indicator h-3.5 w-3.5 rounded-sm border border-black/15"
                     style={{ backgroundColor: lesion.colorHex }}
                     aria-hidden="true"
                   />
-                  <span className="text-sm font-semibold text-brand-navy">{lesion.label}</span>
+                  <span className="lesion-title text-sm font-semibold text-brand-navy">
+                    {lesion.label}
+                  </span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                   {lesion.description}
@@ -82,7 +88,7 @@ export function AboutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card interactive>
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
           <div className="text-sm leading-relaxed text-ink-secondary">

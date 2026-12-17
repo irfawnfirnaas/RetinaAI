@@ -55,21 +55,15 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               to={item.to}
               onClick={onCloseMobile}
               className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium transition-colors duration-150 ease-out ${
+                `sidebar-item group flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium ${
                   isActive
-                    ? 'bg-brand-blue text-white shadow-sm ring-1 ring-sky-300/30'
-                    : 'text-slate-300 hover:bg-sky-400/15 hover:text-white'
+                    ? 'sidebar-item-active bg-brand-blue text-white shadow-sm ring-1 ring-sky-300/35'
+                    : 'text-slate-300 hover:bg-sky-400/15 hover:text-sky-100'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full transition-opacity duration-150 ${
-                      isActive ? 'bg-brand-teal opacity-100' : 'bg-sky-300 opacity-0 group-hover:opacity-60'
-                    }`}
-                  />
                   <Icon
                     className={`h-4 w-4 shrink-0 transition-colors duration-150 ${
                       isActive

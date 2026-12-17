@@ -55,7 +55,10 @@ export function RecentScreeningsTable({ items }: RecentScreeningsTableProps) {
                 const gradeMeta =
                   item.predicted_grade !== null ? DR_GRADE_METADATA[item.predicted_grade] : null;
                 return (
-                  <tr key={item.screening_id} className="hover:bg-slate-50/75 transition-colors">
+                  <tr
+                    key={item.screening_id}
+                    className="group/row transition-colors duration-150 hover:bg-sky-50/55"
+                  >
                     <td className="px-5 py-3.5 font-mono text-xs font-medium text-brand-navy">
                       {item.screening_id}
                     </td>
@@ -75,10 +78,13 @@ export function RecentScreeningsTable({ items }: RecentScreeningsTableProps) {
                     <td className="px-5 py-3.5 text-right">
                       <Link
                         to={`/screenings/${item.screening_id}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:text-brand-navy"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue transition-colors duration-150 hover:text-brand-navy"
                       >
                         <span>Inspect</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover/row:translate-x-0.5 motion-reduce:transform-none"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </td>
                   </tr>

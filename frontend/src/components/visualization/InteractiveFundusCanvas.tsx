@@ -18,6 +18,7 @@ interface SingleViewportProps {
   zoom: number;
   pan: { x: number; y: number };
   isDragging: boolean;
+  highlightedOverlayId?: string | null;
   onWheel: ReturnType<typeof useImageZoomPan>['handleWheel'];
   onPointerDown: ReturnType<typeof useImageZoomPan>['handlePointerDown'];
   onPointerMove: ReturnType<typeof useImageZoomPan>['handlePointerMove'];
@@ -33,6 +34,7 @@ function FundusViewport({
   zoom,
   pan,
   isDragging,
+  highlightedOverlayId = null,
   onWheel,
   onPointerDown,
   onPointerMove,
@@ -86,24 +88,32 @@ function FundusViewport({
               onError={() => setBaseError(true)}
               className="max-h-full max-w-full object-contain"
             />
-            {overlays.map((layer) =>
-              failedOverlays[layer.id] ? null : (
+            {overlays.map((layer) => {
+              if (failedOverlays[layer.id]) return null;
+              const isHighlighted = Boolean(highlightedOverlayId && layer.id === highlightedOverlayId);
+              const isDimmedByOther = Boolean(highlightedOverlayId && layer.id !== highlightedOverlayId);
+              const computedOpacity = isHighlighted
+                ? Math.min(1, layer.opacity + 0.2)
+                : isDimmedByOther
+                  ? layer.opacity * 0.45
+                  : layer.opacity;
+              return (
                 <img
                   key={layer.id}
                   src={layer.src}
                   alt={layer.alt}
                   draggable={false}
-                  style={{ opacity: layer.opacity }}
+                  style={{ opacity: computedOpacity }}
                   onError={() =>
                     setFailedOverlays((prev) => ({
                       ...prev,
                       [layer.id]: true,
                     }))
                   }
-                  className="pointer-events-none absolute inset-0 m-auto max-h-full max-w-full object-contain"
+                  className="pointer-events-none absolute inset-0 m-auto max-h-full max-w-full object-contain transition-opacity duration-[180ms] ease-out motion-reduce:transition-none"
                 />
-              ),
-            )}
+              );
+            })}
           </div>
         )}
       </div>
@@ -115,6 +125,8 @@ interface InteractiveFundusCanvasProps {
   baseImageUrl: string | null;
   baseImageAlt: string;
   overlays?: ImageOverlayLayer[];
+  highlightedOverlayId?: string | null;
+  viewerVariant?: 'default' | 'gradcam';
   compareWithOriginal?: boolean;
   primaryPaneTitle?: string;
   comparePaneTitle?: string;
@@ -126,6 +138,8 @@ export function InteractiveFundusCanvas({
   baseImageUrl,
   baseImageAlt,
   overlays = [],
+  highlightedOverlayId = null,
+  viewerVariant = 'default',
   compareWithOriginal = false,
   primaryPaneTitle = 'Annotated / Overlay View',
   comparePaneTitle = 'Original Retinal Image',
@@ -173,7 +187,9 @@ export function InteractiveFundusCanvas({
   return (
     <div
       ref={containerRef}
-      className={`group/viewer rounded-card border border-surface-border bg-white p-4 shadow-card transition-[border-color,box-shadow] duration-[180ms] ease-out hover:border-brand-blue/40 hover:shadow-elevated motion-reduce:transition-none ${
+      className={`group/viewer ${
+        viewerVariant === 'gradcam' ? 'image-viewer-gradcam' : 'image-viewer'
+      } rounded-card border border-surface-border bg-white p-4 shadow-card motion-reduce:transition-none ${
         isFullscreen ? 'flex h-screen flex-col justify-center bg-slate-900 p-6' : ''
       }`}
     >
@@ -185,6 +201,7 @@ export function InteractiveFundusCanvas({
             onClick={zoomIn}
             disabled={!canZoomIn}
             aria-label="Zoom in"
+            title="Zoom in (up to 500%)"
             iconLeft={<ZoomIn className="h-3.5 w-3.5" />}
           >
             Zoom In
@@ -195,6 +212,7 @@ export function InteractiveFundusCanvas({
             onClick={zoomOut}
             disabled={!canZoomOut}
             aria-label="Zoom out"
+            title="Zoom out"
             iconLeft={<ZoomOut className="h-3.5 w-3.5" />}
           >
             Zoom Out
@@ -204,6 +222,7 @@ export function InteractiveFundusCanvas({
             size="sm"
             onClick={resetView}
             aria-label="Reset zoom and pan"
+            title="Reset zoom and pan to 100%"
             iconLeft={<RotateCcw className="h-3.5 w-3.5" />}
           >
             Reset ({Math.round(zoom * 100)}%)
@@ -213,6 +232,7 @@ export function InteractiveFundusCanvas({
             size="sm"
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            title={isFullscreen ? 'Exit fullscreen view' : 'Open fullscreen view'}
             iconLeft={
               isFullscreen ? (
                 <Minimize2 className="h-3.5 w-3.5" />
@@ -251,6 +271,7 @@ export function InteractiveFundusCanvas({
           baseImageUrl={baseImageUrl}
           baseImageAlt={baseImageAlt}
           overlays={overlays}
+          highlightedOverlayId={highlightedOverlayId}
           zoom={zoom}
           pan={pan}
           isDragging={isDragging}

@@ -14,7 +14,7 @@ export function PublicLayout() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo to="/" />
 
-          <nav aria-label="Landing navigation" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Landing navigation" className="hidden items-center gap-7 lg:flex">
             <a href="/#overview" className="text-sm font-medium text-ink-secondary hover:text-brand-navy">
               Overview
             </a>
@@ -32,7 +32,7 @@ export function PublicLayout() {
             </Link>
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <Link to="/about">
               <Button variant="ghost" size="sm">
                 System Docs
@@ -46,7 +46,7 @@ export function PublicLayout() {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="rounded-control border border-surface-border p-2 text-ink-secondary md:hidden"
+            className="rounded-control border border-surface-border p-2 text-ink-secondary lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -54,7 +54,7 @@ export function PublicLayout() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-surface-border bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-surface-border bg-white px-4 py-4 lg:hidden">
             <div className="flex flex-col space-y-3">
               <a
                 href="/#overview"

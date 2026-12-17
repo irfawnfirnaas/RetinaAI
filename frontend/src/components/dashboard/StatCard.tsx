@@ -17,7 +17,7 @@ const ACCENT_BG = {
 
 export function StatCard({ label, value, helper, icon, accent = 'navy' }: StatCardProps) {
   return (
-    <div className="group rounded-card border border-surface-border bg-surface-card p-5 shadow-card transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-0.5 hover:border-brand-blue/35 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <div className="group retina-card-hover rounded-card border border-surface-border bg-surface-card p-5 shadow-card transition-[transform,box-shadow,border-color,background-color] duration-[180ms] ease-out hover:-translate-y-0.5 hover:border-brand-blue/40 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">{label}</p>

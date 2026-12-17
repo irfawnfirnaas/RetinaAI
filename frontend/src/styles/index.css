@@ -27,6 +27,218 @@
   }
 }
 
+@layer components {
+  .retina-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .retina-card-hover {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+
+  .retina-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Lesion Color-Coded Cards */
+  .lesion-card {
+    --lesion-color: var(--color-secondary);
+    --lesion-glow: rgba(29, 91, 155, 0.14);
+    --lesion-tint: rgba(29, 91, 155, 0.04);
+    transition:
+      transform 180ms ease-out,
+      border-color 180ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 180ms ease-out;
+  }
+
+  .lesion-ma {
+    --lesion-color: #ef4444;
+    --lesion-glow: rgba(239, 68, 68, 0.18);
+    --lesion-tint: rgba(239, 68, 68, 0.045);
+  }
+
+  .lesion-he {
+    --lesion-color: #f97316;
+    --lesion-glow: rgba(249, 115, 22, 0.18);
+    --lesion-tint: rgba(249, 115, 22, 0.045);
+  }
+
+  .lesion-hard-exudate {
+    --lesion-color: #eab308;
+    --lesion-glow: rgba(234, 179, 8, 0.20);
+    --lesion-tint: rgba(234, 179, 8, 0.055);
+  }
+
+  .lesion-soft-exudate {
+    --lesion-color: #06b6d4;
+    --lesion-glow: rgba(6, 182, 212, 0.18);
+    --lesion-tint: rgba(6, 182, 212, 0.05);
+  }
+
+  .lesion-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--lesion-color);
+    background-color: var(--lesion-tint);
+    box-shadow:
+      0 8px 18px -4px var(--lesion-glow),
+      0 0 0 3px var(--lesion-glow);
+  }
+
+  .lesion-card .lesion-indicator {
+    transition: transform 180ms ease-out, filter 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .lesion-card:hover .lesion-indicator,
+  .lesion-card-active .lesion-indicator {
+    transform: scale(1.12);
+    filter: saturate(1.2) brightness(1.08);
+    box-shadow: 0 0 8px var(--lesion-glow);
+  }
+
+  .lesion-card .lesion-title {
+    transition: color 180ms ease-out;
+  }
+
+  .lesion-card:hover .lesion-title {
+    color: var(--color-primary);
+  }
+
+  .lesion-card-active {
+    border-color: color-mix(in srgb, var(--lesion-color) 55%, #e2e8f0);
+    background-color: var(--lesion-tint);
+  }
+
+  /* DR Severity Grade Cards */
+  .severity-card {
+    --severity-color: #22c55e;
+    --severity-glow: rgba(34, 197, 94, 0.16);
+    --severity-tint: rgba(34, 197, 94, 0.045);
+    transition:
+      transform 180ms ease-out,
+      border-color 180ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 180ms ease-out;
+  }
+
+  .severity-grade-0 {
+    --severity-color: #22c55e;
+    --severity-glow: rgba(34, 197, 94, 0.16);
+    --severity-tint: rgba(34, 197, 94, 0.05);
+  }
+
+  .severity-grade-1 {
+    --severity-color: #84cc16;
+    --severity-glow: rgba(132, 204, 22, 0.18);
+    --severity-tint: rgba(132, 204, 22, 0.055);
+  }
+
+  .severity-grade-2 {
+    --severity-color: #eab308;
+    --severity-glow: rgba(234, 179, 8, 0.18);
+    --severity-tint: rgba(234, 179, 8, 0.055);
+  }
+
+  .severity-grade-3 {
+    --severity-color: #f97316;
+    --severity-glow: rgba(249, 115, 22, 0.18);
+    --severity-tint: rgba(249, 115, 22, 0.05);
+  }
+
+  .severity-grade-4 {
+    --severity-color: #ef4444;
+    --severity-glow: rgba(239, 68, 68, 0.18);
+    --severity-tint: rgba(239, 68, 68, 0.05);
+  }
+
+  .severity-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--severity-color);
+    background-color: var(--severity-tint);
+    box-shadow:
+      0 8px 18px -4px var(--severity-glow),
+      0 0 0 3px var(--severity-glow);
+  }
+
+  .severity-card-selected {
+    border-color: var(--severity-color);
+    background-color: var(--severity-tint);
+    box-shadow: 0 0 0 2px var(--severity-glow);
+  }
+
+  /* Retinal Image & Grad-CAM Viewers */
+  .image-viewer {
+    transition: border-color 180ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .image-viewer:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .image-viewer-gradcam {
+    transition: border-color 180ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .image-viewer-gradcam:hover {
+    border-color: rgba(99, 102, 241, 0.55);
+    box-shadow: var(--shadow-gradcam-hover);
+  }
+
+  /* Buttons & Sidebar Items */
+  .retina-button {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  .retina-button:not(:disabled):hover {
+    filter: brightness(1.06);
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.14);
+  }
+
+  .sidebar-item {
+    position: relative;
+    transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .sidebar-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: transparent;
+    transition: background-color 150ms ease-out;
+  }
+
+  .sidebar-item-active::before {
+    background-color: #5eead4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retina-card-hover:hover,
+  .lesion-card:hover,
+  .severity-card:hover {
+    transform: none !important;
+  }
+
+  .lesion-card:hover .lesion-indicator,
+  .lesion-card-active .lesion-indicator {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

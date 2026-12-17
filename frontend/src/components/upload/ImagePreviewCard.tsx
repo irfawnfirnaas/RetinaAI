@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { ImageIcon, RefreshCw, Trash2 } from 'lucide-react';
+import { CheckCircle2, ImageIcon, RefreshCw, Trash2 } from 'lucide-react';
 import { formatFileSize } from '@/utils/fileValidation';
+import { Badge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
 
@@ -29,14 +30,20 @@ export function ImagePreviewCard({
   };
 
   return (
-    <Card padding="md">
+    <Card interactive padding="md" className="border-emerald-200/80">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border pb-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
             <ImageIcon className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-ink-primary">{file.name}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="truncate text-sm font-semibold text-ink-primary">{file.name}</p>
+              <Badge tone="success">
+                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                <span>Ready for Screening</span>
+              </Badge>
+            </div>
             <p className="text-xs text-ink-muted tabular-nums">
               {formatFileSize(file.size)}
               {dimensions ? ` · ${dimensions.width} × ${dimensions.height} px` : ''}

@@ -29,9 +29,19 @@
   --color-lesion-ex: #eab308; /* Hard Exudates: Yellow */
   --color-lesion-se: #06b6d4; /* Soft Exudates: Cyan */
 
-  /* Radii & Elevation */
+  /* DR Severity Grade Palette (Grades 0-4) */
+  --color-grade-0: #22c55e; /* No DR: Green */
+  --color-grade-1: #84cc16; /* Mild DR: Light green */
+  --color-grade-2: #eab308; /* Moderate DR: Yellow */
+  --color-grade-3: #f97316; /* Severe DR: Orange */
+  --color-grade-4: #ef4444; /* Proliferative DR: Red */
+
+  /* Radii, Borders & Elevation */
   --radius-card: 12px;
   --radius-control: 8px;
+  --color-border-hover: rgba(29, 91, 155, 0.38);
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
   --shadow-elevated: 0 10px 25px -5px rgba(15, 41, 66, 0.08), 0 4px 10px -2px rgba(15, 41, 66, 0.04);
+  --shadow-card-hover: 0 12px 26px -6px rgba(29, 91, 155, 0.12), 0 0 0 3px rgba(29, 91, 155, 0.08);
+  --shadow-gradcam-hover: 0 12px 26px -6px rgba(79, 70, 229, 0.14), 0 0 0 3px rgba(99, 102, 241, 0.12);
 }

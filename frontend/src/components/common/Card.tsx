@@ -22,9 +22,9 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-card border border-surface-border bg-surface-card shadow-card ${
+      className={`retina-card ${
         interactive
-          ? 'transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-0.5 hover:border-brand-blue/35 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0'
+          ? 'retina-card-hover transition-[transform,box-shadow,border-color,background-color] duration-[180ms] ease-out hover:-translate-y-0.5 hover:border-brand-blue/40 hover:shadow-elevated motion-reduce:transition-none motion-reduce:hover:translate-y-0'
           : ''
       } ${PADDING_MAP[padding]} ${className}`}
     >

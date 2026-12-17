@@ -46,7 +46,7 @@ function ReportSelectorList() {
           }
         />
       ) : (
-        <Card padding="none" className="overflow-hidden">
+        <Card interactive padding="none" className="overflow-hidden">
           <div className="divide-y divide-surface-border">
             {data.items.map((item) => {
               const gradeMeta =
@@ -54,7 +54,7 @@ function ReportSelectorList() {
               return (
                 <div
                   key={item.screening_id}
-                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 hover:bg-slate-50/75"
+                  className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-sky-50/50"
                 >
                   <div>
                     <div className="flex items-center gap-2.5">

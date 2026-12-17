@@ -13,13 +13,16 @@ import {
 } from 'lucide-react';
 import {
   DR_GRADE_METADATA,
+  LESION_CARD_CLASS,
   LESION_CLASS_METADATA,
   LESION_CLASS_ORDER,
   RESEARCH_DISCLAIMER_TEXT,
+  SEVERITY_CARD_CLASS,
 } from '@/utils/drMetadata';
 import type { DRGrade } from '@/types/screening';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
+import { Tooltip } from '@/components/common/Tooltip';
 
 const GRADES: DRGrade[] = [0, 1, 2, 3, 4];
 
@@ -116,7 +119,7 @@ export function LandingPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-card border border-surface-border bg-surface-subtle p-6 shadow-elevated">
+              <div className="retina-card retina-card-hover bg-surface-subtle p-6 shadow-elevated">
                 <div className="flex items-center justify-between border-b border-surface-border pb-4">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-navy text-white">
@@ -196,19 +199,28 @@ export function LandingPage() {
               return (
                 <div
                   key={grade}
-                  className="flex flex-col rounded-card border border-surface-border bg-surface-subtle p-5"
+                  className={`severity-card ${SEVERITY_CARD_CLASS[grade]} group flex flex-col rounded-card border border-surface-border bg-surface-subtle p-5 shadow-card`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-ink-muted">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-ink-muted transition-colors duration-150 group-hover:text-brand-navy">
                       GRADE {grade}
                     </span>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: meta.chartColor }}
-                      aria-hidden="true"
-                    />
+                    <div className="flex items-center gap-1.5">
+                      <Tooltip
+                        label={`Explain Grade ${grade}: ${meta.label}`}
+                        content={meta.clinicalSummary}
+                        align="right"
+                      />
+                      <span
+                        className="h-3 w-3 rounded-full ring-2 ring-black/5 transition-transform duration-150 group-hover:scale-110"
+                        style={{ backgroundColor: meta.chartColor }}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
-                  <h3 className="mt-2 text-base font-semibold text-brand-navy">{meta.label}</h3>
+                  <h3 className="mt-2 text-base font-semibold text-brand-navy transition-colors duration-150">
+                    {meta.label}
+                  </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                     {meta.clinicalSummary}
                   </p>
@@ -239,15 +251,24 @@ export function LandingPage() {
             return (
               <div
                 key={key}
-                className="rounded-card border border-surface-border bg-white p-5 shadow-card"
+                className={`lesion-card ${LESION_CARD_CLASS[key]} rounded-card border border-surface-border bg-white p-5 shadow-card`}
               >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="h-3.5 w-3.5 rounded-sm border border-black/10"
-                    style={{ backgroundColor: lesion.colorHex }}
-                    aria-hidden="true"
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="lesion-indicator h-3.5 w-3.5 rounded-sm border border-black/15"
+                      style={{ backgroundColor: lesion.colorHex }}
+                      aria-hidden="true"
+                    />
+                    <h3 className="lesion-title text-base font-semibold text-brand-navy">
+                      {lesion.label}
+                    </h3>
+                  </div>
+                  <Tooltip
+                    label={`About ${lesion.label}`}
+                    content={lesion.description}
+                    align="right"
                   />
-                  <h3 className="text-base font-semibold text-brand-navy">{lesion.label}</h3>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
                   {lesion.description}
@@ -276,7 +297,7 @@ export function LandingPage() {
               return (
                 <div
                   key={item.step}
-                  className="rounded-card border border-surface-border bg-surface-subtle p-5"
+                  className="retina-card retina-card-hover bg-surface-subtle p-5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-brand-blue">
@@ -315,7 +336,7 @@ export function LandingPage() {
             return (
               <div
                 key={mod.name}
-                className="rounded-card border border-surface-border bg-white p-6 shadow-card"
+                className="retina-card retina-card-hover p-6"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy text-white">
                   <Icon className="h-5 w-5 text-brand-teal" aria-hidden="true" />

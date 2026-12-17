@@ -117,6 +117,7 @@ export function GradCamViewer({
           baseImageUrl={baseUrl}
           baseImageAlt="Retinal fundus image with Grad-CAM explainability"
           overlays={overlays}
+          viewerVariant="gradcam"
           compareWithOriginal={viewMode === 'compare'}
           primaryPaneTitle="Grad-CAM Overlay"
           comparePaneTitle="Original Retinal Image"
@@ -129,7 +130,7 @@ export function GradCamViewer({
       </div>
 
       <div className="space-y-4 lg:col-span-4">
-        <Card>
+        <Card interactive>
           <CardHeader
             title="Grad-CAM Controls"
             titleSuffix={
@@ -172,10 +173,10 @@ export function GradCamViewer({
                 key={mode.id}
                 type="button"
                 onClick={() => setViewMode(mode.id)}
-                className={`flex items-center justify-center gap-1.5 rounded-control border px-3 py-2 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.985] motion-reduce:transition-none ${
+                className={`flex items-center justify-center gap-1.5 rounded-control border px-3 py-2 text-xs font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-150 ease-out active:scale-[0.985] motion-reduce:transition-none ${
                   viewMode === mode.id
                     ? 'border-brand-navy bg-brand-navy text-white shadow-sm'
-                    : 'border-surface-border bg-white text-ink-secondary hover:border-brand-blue/40 hover:bg-sky-50/40 hover:text-brand-navy'
+                    : 'border-surface-border bg-white text-ink-secondary hover:border-indigo-400/60 hover:bg-indigo-50/45 hover:text-brand-navy'
                 }`}
               >
                 {mode.id === 'compare' && <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -232,7 +233,7 @@ export function GradCamViewer({
           </div>
         </Card>
 
-        <Card>
+        <Card interactive>
           <div className="flex items-start gap-2.5">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
             <div className="text-xs leading-relaxed text-ink-secondary">

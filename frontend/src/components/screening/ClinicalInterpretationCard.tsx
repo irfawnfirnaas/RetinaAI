@@ -11,7 +11,7 @@ export function ClinicalInterpretationCard({ grade }: { grade: DRGrade | null | 
   const meta = DR_GRADE_METADATA[grade];
 
   return (
-    <Card>
+    <Card interactive>
       <CardHeader
         title="Screening Interpretation & Guidance"
         subtitle={`Reference interpretation for ${meta.shortLabel}`}

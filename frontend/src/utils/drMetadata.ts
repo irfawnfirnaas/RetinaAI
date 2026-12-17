@@ -22,7 +22,7 @@ export const DR_GRADE_METADATA: Record<DRGrade, GradeMetadata> = {
     reviewRecommendation:
       'Maintain routine periodic retinal screening schedules as advised by an eye-care specialist. Confirm research screening findings independently.',
     badgeTone: 'neutral',
-    chartColor: '#0D9488',
+    chartColor: '#22C55E',
   },
   1: {
     grade: 1,
@@ -34,7 +34,7 @@ export const DR_GRADE_METADATA: Record<DRGrade, GradeMetadata> = {
     reviewRecommendation:
       'Recommend evaluation by an ophthalmologist or qualified retinal grader to verify early vascular changes and determine follow-up cadence.',
     badgeTone: 'info',
-    chartColor: '#0284C7',
+    chartColor: '#84CC16',
   },
   2: {
     grade: 2,
@@ -46,7 +46,7 @@ export const DR_GRADE_METADATA: Record<DRGrade, GradeMetadata> = {
     reviewRecommendation:
       'Prompt review by a licensed ophthalmologist is recommended to assess progression risk and evaluate macular involvement.',
     badgeTone: 'warning',
-    chartColor: '#D97706',
+    chartColor: '#EAB308',
   },
   3: {
     grade: 3,
@@ -58,7 +58,7 @@ export const DR_GRADE_METADATA: Record<DRGrade, GradeMetadata> = {
     reviewRecommendation:
       'Urgent specialist ophthalmology consultation is strongly recommended for comprehensive dilated fundus examination and clinical management.',
     badgeTone: 'danger',
-    chartColor: '#EA580C',
+    chartColor: '#F97316',
   },
   4: {
     grade: 4,
@@ -70,7 +70,7 @@ export const DR_GRADE_METADATA: Record<DRGrade, GradeMetadata> = {
     reviewRecommendation:
       'Immediate ophthalmology referral and clinical evaluation are warranted. Do not rely on this research prototype for diagnostic or treatment decisions.',
     badgeTone: 'critical',
-    chartColor: '#B91C1C',
+    chartColor: '#EF4444',
   },
 };
 
@@ -119,6 +119,21 @@ export const LESION_CLASS_ORDER: LesionClassKey[] = [
   'hard_exudates',
   'soft_exudates',
 ];
+
+export const LESION_CARD_CLASS: Record<LesionClassKey, string> = {
+  microaneurysms: 'lesion-ma',
+  hemorrhages: 'lesion-he',
+  hard_exudates: 'lesion-hard-exudate',
+  soft_exudates: 'lesion-soft-exudate',
+};
+
+export const SEVERITY_CARD_CLASS: Record<DRGrade, string> = {
+  0: 'severity-grade-0',
+  1: 'severity-grade-1',
+  2: 'severity-grade-2',
+  3: 'severity-grade-3',
+  4: 'severity-grade-4',
+};
 
 export const PROCESSING_STATUS_LABELS: Record<ProcessingStatus, string> = {
   queued: 'Queued',

@@ -67,13 +67,15 @@ export function SeverityDistributionChart({ distribution }: SeverityDistribution
                 tickLine={false}
               />
               <RechartsTooltip
-                cursor={{ fill: '#F1F5F9' }}
+                cursor={{ fill: 'rgba(29, 91, 155, 0.06)' }}
                 contentStyle={{
-                  borderRadius: '8px',
-                  borderColor: '#E2E8F0',
+                  borderRadius: '10px',
+                  borderColor: '#CBD5E1',
+                  backgroundColor: '#FFFFFF',
                   fontSize: '12px',
-                  boxShadow: '0 4px 10px rgba(15, 23, 42, 0.08)',
+                  boxShadow: '0 8px 20px -4px rgba(15, 41, 66, 0.14)',
                 }}
+                labelStyle={{ fontWeight: 600, color: '#0F2942' }}
                 formatter={(value: number) => [`${value} screening${value === 1 ? '' : 's'}`, 'Count']}
               />
               <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={48}>

@@ -50,7 +50,7 @@ export function GradeProbabilitiesChart({
   });
 
   return (
-    <Card>
+    <Card interactive>
       <CardHeader
         title="Five-Grade Prediction Probabilities"
         subtitle="Class probability distribution across all diabetic retinopathy grades"
@@ -80,13 +80,16 @@ export function GradeProbabilitiesChart({
               tickLine={false}
             />
             <Tooltip
-              cursor={{ fill: '#F1F5F9' }}
+              cursor={{ fill: 'rgba(29, 91, 155, 0.06)' }}
               formatter={(value: number) => [`${value}%`, 'Probability']}
               contentStyle={{
-                borderRadius: '8px',
-                borderColor: '#E2E8F0',
+                borderRadius: '10px',
+                borderColor: '#CBD5E1',
+                backgroundColor: '#FFFFFF',
+                boxShadow: '0 8px 20px -4px rgba(15, 41, 66, 0.14)',
                 fontSize: '12px',
               }}
+              labelStyle={{ fontWeight: 600, color: '#0F2942' }}
             />
             <Bar dataKey="percent" radius={[0, 6, 6, 0]} maxBarSize={26}>
               {data.map((entry) => (

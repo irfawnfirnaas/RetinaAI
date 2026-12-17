@@ -155,7 +155,7 @@ export function ScreeningHistoryPage() {
           }
         />
       ) : (
-        <Card padding="none" className="overflow-hidden">
+        <Card interactive padding="none" className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
@@ -173,7 +173,10 @@ export function ScreeningHistoryPage() {
                   const gradeMeta =
                     item.predicted_grade !== null ? DR_GRADE_METADATA[item.predicted_grade] : null;
                   return (
-                    <tr key={item.screening_id} className="hover:bg-slate-50/75 transition-colors">
+                    <tr
+                      key={item.screening_id}
+                      className="group/row transition-colors duration-150 hover:bg-sky-50/55"
+                    >
                       <td className="px-3.5 py-3.5 font-mono text-xs font-semibold text-brand-navy whitespace-nowrap">
                         {item.screening_id}
                       </td>

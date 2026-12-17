@@ -7,7 +7,7 @@ import { Tooltip } from '@/components/common/Tooltip';
 
 export function ScreeningSummaryCard({ screening }: { screening: ScreeningRecord }) {
   return (
-    <Card>
+    <Card interactive>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">
