@@ -12,6 +12,7 @@ ml/artifacts/*/idrid_cache/
 ml/artifacts/*/checkpoints/
 ml/artifacts/*/final_models/
 ml/artifacts/*/predictions/
+ml/artifacts/unet/evaluation/qualitative_test_overlays.png
 backend/storage/
 backend/weights/
 *.pth
