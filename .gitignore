@@ -5,7 +5,6 @@ C. Localization/
 ml/datasets/
 ml/checkpoints/
 ml/final_models/
-ml/evaluation/
 ml/predictions/
 ml/logs/
 ml/artifacts/*/cache/
