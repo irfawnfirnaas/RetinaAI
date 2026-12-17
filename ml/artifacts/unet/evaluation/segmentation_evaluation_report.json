@@ -1,0 +1,183 @@
+{
+  "training_environment": {
+    "device": "cpu",
+    "cpu_cores": 4,
+    "total_train_seconds": 1679.58
+  },
+  "dataset_audit": {
+    "train": {
+      "split": "train",
+      "dataset_root": "G:\\Navigate\\RetinaAI\\A. Segmentation",
+      "total_images_found": 54,
+      "valid_images": 54,
+      "corrupted_images": [],
+      "corrupted_masks": [],
+      "dimension_mismatches": [],
+      "lesion_mask_files_present": {
+        "microaneurysms": 54,
+        "hemorrhages": 53,
+        "hard_exudates": 54,
+        "soft_exudates": 26
+      },
+      "absent_masks_treated_as_zero": {
+        "microaneurysms": 0,
+        "hemorrhages": 1,
+        "hard_exudates": 0,
+        "soft_exudates": 28
+      },
+      "overlapping_lesion_images": 21,
+      "lesion_pixel_percent": {
+        "microaneurysms": 0.1069,
+        "hemorrhages": 0.98573,
+        "hard_exudates": 0.80665,
+        "soft_exudates": 0.1894
+      }
+    },
+    "test": {
+      "split": "test",
+      "dataset_root": "G:\\Navigate\\RetinaAI\\A. Segmentation",
+      "total_images_found": 27,
+      "valid_images": 26,
+      "corrupted_images": [],
+      "corrupted_masks": [
+        "G:\\Navigate\\RetinaAI\\A. Segmentation\\2. All Segmentation Groundtruths\\b. Testing Set\\3. Hard Exudates\\IDRiD_81_EX.tif"
+      ],
+      "dimension_mismatches": [],
+      "lesion_mask_files_present": {
+        "microaneurysms": 26,
+        "hemorrhages": 26,
+        "hard_exudates": 26,
+        "soft_exudates": 14
+      },
+      "absent_masks_treated_as_zero": {
+        "microaneurysms": 0,
+        "hemorrhages": 0,
+        "hard_exudates": 0,
+        "soft_exudates": 12
+      },
+      "overlapping_lesion_images": 9,
+      "lesion_pixel_percent": {
+        "microaneurysms": 0.09813,
+        "hemorrhages": 1.09297,
+        "hard_exudates": 1.02829,
+        "soft_exudates": 0.18767
+      }
+    }
+  },
+  "validation_metrics": {
+    "mean_dice": 0.1663,
+    "mean_iou": 0.1077,
+    "mean_precision": 0.1301,
+    "mean_recall": 0.3221,
+    "per_class": {
+      "microaneurysms": {
+        "display_name": "Microaneurysms",
+        "dice": 0.001,
+        "iou": 0.0005,
+        "precision": 0.0006,
+        "recall": 0.0079,
+        "tp_pixels": 34,
+        "fp_pixels": 61140,
+        "fn_pixels": 4274,
+        "gt_positive_pixels": 4308,
+        "pred_positive_pixels": 61174
+      },
+      "hemorrhages": {
+        "display_name": "Hemorrhages",
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp_pixels": 0,
+        "fp_pixels": 0,
+        "fn_pixels": 34080,
+        "gt_positive_pixels": 34080,
+        "pred_positive_pixels": 0
+      },
+      "hard_exudates": {
+        "display_name": "Hard Exudates",
+        "dice": 0.5242,
+        "iou": 0.3552,
+        "precision": 0.4413,
+        "recall": 0.6454,
+        "tp_pixels": 25649,
+        "fp_pixels": 32468,
+        "fn_pixels": 14093,
+        "gt_positive_pixels": 39742,
+        "pred_positive_pixels": 58117
+      },
+      "soft_exudates": {
+        "display_name": "Soft Exudates",
+        "dice": 0.1399,
+        "iou": 0.0752,
+        "precision": 0.0786,
+        "recall": 0.6349,
+        "tp_pixels": 4002,
+        "fp_pixels": 46892,
+        "fn_pixels": 2301,
+        "gt_positive_pixels": 6303,
+        "pred_positive_pixels": 50894
+      }
+    },
+    "threshold": 0.5,
+    "num_samples": 11
+  },
+  "heldout_test_metrics": {
+    "mean_dice": 0.1595,
+    "mean_iou": 0.1033,
+    "mean_precision": 0.1158,
+    "mean_recall": 0.3218,
+    "per_class": {
+      "microaneurysms": {
+        "display_name": "Microaneurysms",
+        "dice": 0.0015,
+        "iou": 0.0008,
+        "precision": 0.0008,
+        "recall": 0.0165,
+        "tp_pixels": 111,
+        "fp_pixels": 141066,
+        "fn_pixels": 6599,
+        "gt_positive_pixels": 6710,
+        "pred_positive_pixels": 141177
+      },
+      "hemorrhages": {
+        "display_name": "Hemorrhages",
+        "dice": 0.0,
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp_pixels": 0,
+        "fp_pixels": 0,
+        "fn_pixels": 74428,
+        "gt_positive_pixels": 74428,
+        "pred_positive_pixels": 0
+      },
+      "hard_exudates": {
+        "display_name": "Hard Exudates",
+        "dice": 0.5181,
+        "iou": 0.3496,
+        "precision": 0.3958,
+        "recall": 0.7498,
+        "tp_pixels": 52456,
+        "fp_pixels": 80086,
+        "fn_pixels": 17507,
+        "gt_positive_pixels": 69963,
+        "pred_positive_pixels": 132542
+      },
+      "soft_exudates": {
+        "display_name": "Soft Exudates",
+        "dice": 0.1183,
+        "iou": 0.0629,
+        "precision": 0.0667,
+        "recall": 0.521,
+        "tp_pixels": 6665,
+        "fp_pixels": 93217,
+        "fn_pixels": 6127,
+        "gt_positive_pixels": 12792,
+        "pred_positive_pixels": 99882
+      }
+    },
+    "threshold": 0.5,
+    "num_samples": 26
+  }
+}

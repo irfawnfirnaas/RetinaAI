@@ -1,0 +1,34 @@
+{
+  "architecture": "efficientnet_b3",
+  "num_classes": 5,
+  "class_mapping": {
+    "0": "No DR",
+    "1": "Mild DR",
+    "2": "Moderate DR",
+    "3": "Severe DR",
+    "4": "Proliferative DR"
+  },
+  "gradcam_target_layer": "conv_head",
+  "model_version": "efficientnet-b3-idrid-ft-v1.1.0",
+  "preprocessing": {
+    "input_size": [
+      300,
+      300
+    ],
+    "color_space": "RGB",
+    "interpolation": "BILINEAR",
+    "rescale": "1/255.0",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "tensor_layout": "NCHW"
+  },
+  "training_seconds": 1029.03
+}
